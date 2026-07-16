@@ -11,72 +11,75 @@
       <section class="settings-card" aria-labelledby="settings-title">
         <header class="settings-header">
           <h1 id="settings-title">Settings</h1>
-          <p class="settings-subtitle">Manage your account and preferences.</p>
+          <p class="settings-subtitle">Update your profile and appearance.</p>
         </header>
 
+        <!-- novalidate: we handle validation in JS for consistent error messaging -->
         <form id="settings-form" class="settings-form" novalidate>
           <fieldset class="form-section">
-            <legend>Profile</legend>
+            <legend class="visually-hidden">Account settings</legend>
 
-            <label class="field">
-              <span class="field-label">Display name</span>
+            <!-- Name field -->
+            <div class="field">
+              <label class="field-label" for="name">Name</label>
               <input
+                id="name"
+                name="name"
                 type="text"
-                name="displayName"
                 autocomplete="name"
                 placeholder="Jane Doe"
-                required
+                aria-required="true"
+                aria-describedby="name-error"
               />
-            </label>
+              <p id="name-error" class="field-error" role="alert"></p>
+            </div>
 
-            <label class="field">
-              <span class="field-label">Email</span>
+            <!-- Email field -->
+            <div class="field">
+              <label class="field-label" for="email">Email</label>
               <input
-                type="email"
+                id="email"
                 name="email"
+                type="email"
                 autocomplete="email"
                 placeholder="jane@example.com"
-                required
+                inputmode="email"
+                aria-required="true"
+                aria-describedby="email-error"
               />
-            </label>
-          </fieldset>
+              <p id="email-error" class="field-error" role="alert"></p>
+            </div>
 
-          <fieldset class="form-section">
-            <legend>Preferences</legend>
-
-            <label class="field">
-              <span class="field-label">Theme</span>
-              <select name="theme">
-                <option value="system">System</option>
+            <!-- Theme field -->
+            <div class="field">
+              <label class="field-label" for="theme">Theme</label>
+              <select
+                id="theme"
+                name="theme"
+                aria-required="true"
+                aria-describedby="theme-error"
+              >
+                <option value="">Select a theme</option>
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
               </select>
-            </label>
-
-            <label class="field">
-              <span class="field-label">Language</span>
-              <select name="language">
-                <option value="en">English</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
-                <option value="de">German</option>
-              </select>
-            </label>
-
-            <label class="field field-checkbox">
-              <input type="checkbox" name="notifications" />
-              <span>Email notifications</span>
-            </label>
+              <p id="theme-error" class="field-error" role="alert"></p>
+            </div>
           </fieldset>
 
           <div class="form-actions">
-            <button type="button" class="btn btn-secondary" id="reset-btn">
-              Reset
+            <button
+              type="submit"
+              id="save-btn"
+              class="btn btn-primary"
+              disabled
+            >
+              Save
             </button>
-            <button type="submit" class="btn btn-primary">Save changes</button>
           </div>
 
-          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <!-- Success / general feedback announced to screen readers -->
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
