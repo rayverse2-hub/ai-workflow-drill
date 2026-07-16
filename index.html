@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="settings-card" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <h1 id="settings-title">Settings</h1>
+          <p class="settings-subtitle">Manage your account and preferences.</p>
+        </header>
+
+        <form id="settings-form" class="settings-form" novalidate>
+          <fieldset class="form-section">
+            <legend>Profile</legend>
+
+            <label class="field">
+              <span class="field-label">Display name</span>
+              <input
+                type="text"
+                name="displayName"
+                autocomplete="name"
+                placeholder="Jane Doe"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="jane@example.com"
+                required
+              />
+            </label>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Preferences</legend>
+
+            <label class="field">
+              <span class="field-label">Theme</span>
+              <select name="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Language</span>
+              <select name="language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+              </select>
+            </label>
+
+            <label class="field field-checkbox">
+              <input type="checkbox" name="notifications" />
+              <span>Email notifications</span>
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="reset-btn">
+              Reset
+            </button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
